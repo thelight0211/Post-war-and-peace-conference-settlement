@@ -9,8 +9,7 @@
 
 		trigger = {
 			has_civil_war = no
-			surrender_progress < 0.99
-			has_capitulated = no
+			NOT = { AND = { surrender_progress > 0.99 has_war = yes } }
 			NOT = {
 				has_country_flag = PS_calculated_delay
 			}
@@ -180,7 +179,7 @@
 						NOT = {
 							tag = ROOT
 						}
-						has_capitulated = no
+						NOT = { AND = { surrender_progress > 0.99 has_war = yes } }
 						any_owned_state = {
 							has_state_flag = borders_land_locked_state
 						}
@@ -201,7 +200,7 @@
 		hidden = yes
 
 		trigger = {
-			surrender_progress < 0.99
+			NOT = { AND = { surrender_progress > 0.99 has_war = yes } }
 		}
 
 		immediate = {
@@ -225,7 +224,7 @@
 						is_core_of = event_target:state_receiver
 					}
 					event_target:state_receiver = {
-						has_capitulated = no
+						NOT = { AND = { surrender_progress > 0.99 has_war = yes } }
 					}
 					any_neighbor_state = {
 						has_state_flag = borders_land_locked_state
@@ -255,7 +254,7 @@
 						is_core_of = event_target:state_receiver
 					}
 					event_target:state_receiver = {
-						has_capitulated = no
+						NOT = { AND = { surrender_progress > 0.99 has_war = yes } }
 					}
 					any_neighbor_state = {
 						has_state_flag = borders_land_locked_state
@@ -285,7 +284,7 @@
 								owner = {
 									OR = {
 										AND = {
-											has_capitulated = no
+											NOT = { AND = { surrender_progress > 0.99 has_war = yes } }
 											NOT = {
 												tag = ROOT
 											}
@@ -302,7 +301,7 @@
 										AND = {
 											is_subject = yes
 											overlord = {
-												has_capitulated = no
+												NOT = { AND = { surrender_progress > 0.99 has_war = yes } }
 												NOT = {
 													tag = ROOT
 												}
@@ -342,7 +341,7 @@
 			if = {
 				limit = {
 					event_target:state_receiver = {
-						has_capitulated = no
+						NOT = { AND = { surrender_progress > 0.99 has_war = yes } }
 					}
 					any_state = {
 						has_state_flag = Land_locked_state
@@ -492,7 +491,7 @@
 			}
 			else_if = {
 				limit = {
-					surrender_progress < 0.99
+					NOT = { AND = { surrender_progress > 0.99 has_war = yes } } 
 				}
 				clr_country_flag = PS_calculated_delay
 				country_event = {

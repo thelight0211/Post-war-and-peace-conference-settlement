@@ -670,13 +670,24 @@ dynamic_puppet_category = {
 					ROOT = { puppet = PREV }
 					drop_cosmetic_tag = yes
 					
+					# Keep isolated states out of redistribution while FROM is at war
+					# and has started accumulating surrender progress.
 					every_state = {
-						limit = { has_state_flag = dec_later_dynamic }
+						limit = {
+							has_state_flag = dec_later_dynamic
+							NOT = {
+								FROM = {
+									surrender_progress > 0
+									has_war = yes
+								}
+							}
+						}
 						clr_state_flag = dec_later_dynamic
 					}
 					every_state = {
 						limit = {
 							has_state_flag = valid_for_dynamic_puppet
+							NOT = { has_state_flag = dec_later_dynamic }
 							is_core_of = FROM
 							is_owned_by = FROM
 							any_country_with_core = {
@@ -694,6 +705,7 @@ dynamic_puppet_category = {
 							limit = {
 								is_ally_with = ROOT
 								NOT = { tag = FROM }
+								surrender_progress < 0.99
 								PREV = { is_core_of = PREV }
 							}
 							transfer_state = PREV
@@ -759,6 +771,10 @@ dynamic_puppet_category = {
 				clr_country_flag = ROOT_creates_puppet
 			}
 			
+			every_state = {
+				limit = { has_state_flag = dec_later_dynamic }
+				clr_state_flag = dec_later_dynamic
+			}
 			every_state = {
 				limit = { has_state_flag = valid_for_dynamic_puppet }
 				clr_state_flag = valid_for_dynamic_puppet

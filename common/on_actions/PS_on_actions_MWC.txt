@@ -1022,11 +1022,18 @@ on_actions = {
 				GRE = { add_state_core = 184 }
 			}
 			if = {
-				limit = { GRE = { exists = yes } }
+				limit = { GRE = { owns_state = 731 } }
 				GRE = { add_state_core = 731 }
 			}
-
 			# --- GRE owns-based claims ---
+			if = {
+				limit = { GRE = { owns_state = 731 } }
+				GRE = { add_state_claim = 731 }
+			}
+			if = {
+				limit = { GRE = { owns_state = 184 } }
+				GRE = { add_state_claim = 184 }
+			}
 			if = {
 				limit = { GRE = { owns_state = 342 } }
 				GRE = { add_state_claim = 342 }
@@ -1085,6 +1092,10 @@ on_actions = {
 			if = {
 				limit = { YUG = { owns_state = 45 } }
 				YUG = { add_state_claim = 45 }
+			}
+			if = {
+				limit = { YUG = { owns_state = 106 } }
+				YUG = { add_state_claim = 106 }
 			}
 			if = {
 				limit = { YUG = { owns_state = 802 } }

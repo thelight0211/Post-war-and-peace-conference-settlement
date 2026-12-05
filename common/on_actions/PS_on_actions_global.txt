@@ -6,11 +6,6 @@ on_actions = {
 
 	on_startup = {
 		effect = {
-			set_country_flag = {
-				flag = bureaucratic_cooldown
-				days = 7
-				value = 1
-			}
 			every_state = {
 				limit = {
 					is_core_of = SOV 

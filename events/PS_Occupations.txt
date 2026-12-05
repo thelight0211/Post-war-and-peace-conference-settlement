@@ -375,15 +375,6 @@ country_event = {
 	desc = occupation.5.d
 	is_triggered_only = yes
 
-	immediate = {
-		hidden_effect = {
-					DEN = {
-						remove_state_claim = 101
-						remove_state_core = 101
-					}
-		}
-	}
-
 	option = {
 		name = "Install a collaborationist regime."
 		ai_chance = { factor = 95 }
@@ -715,10 +706,11 @@ country_event = {
 		}
 		every_state = {
 			limit = {
+				is_owned_by = SLO
 				is_fully_controlled_by = SLO
 				}
 			add_core_of = SLO
-			}
+		}
 	}
 
 
@@ -2922,6 +2914,7 @@ country_event = {
 		every_state = {
 			limit = {
 				is_fully_controlled_by = CRO
+				is_owned_by = CRO
 				}
 			add_core_of = CRO
 			}
@@ -14163,6 +14156,7 @@ country_event = {			# - Slovenia Event
 		every_state = {
 			limit = {
 				is_fully_controlled_by = SLV
+				is_owned_by = SLV
 				}
 			add_core_of = SLV
 			}
@@ -14382,7 +14376,6 @@ country_event = {			# - Dalmatia Event
 				}
 			}
 		}
-		nam
 		IF = {
 			limit = {
 				OR = {
@@ -14446,6 +14439,7 @@ country_event = {			# - Somaliland Event
 		every_state = {
 			limit = {
 				is_fully_controlled_by = SOM
+				is_owned_by = SOM 
 				}
 			add_core_of = SOM
 			}
@@ -14511,6 +14505,7 @@ country_event = {			# - Somaliland Event
 		every_state = {
 			limit = {
 				is_fully_controlled_by = SOM
+				is_owned_by = SOM 
 				}
 			add_core_of = SOM
 			}
@@ -14601,6 +14596,7 @@ country_event = {			# - Somaliland Event
 		every_state = {
 			limit = {
 				is_fully_controlled_by = YEM
+				is_owned_by = YEM
 				}
 			add_core_of = YEM
 			}
