@@ -804,7 +804,6 @@ annexation_decisions = {
 				OR = {
 					is_subject = yes
 					original_tag = BUL
-					original_tag = YUG
 				}
 			}
 			NOT = { has_country_flag = BUL_OCCUPIED }
@@ -1547,7 +1546,10 @@ annexation_decisions = {
 			OR = {
 				is_subject = yes
 				original_tag = LUX
-				original_tag = GER
+				AND = {
+					original_tag = GER
+					NOT = { has_government = democratic }
+				}
 			}
 		}
 		NOT = { has_country_flag = LUX_OCCUPIED }
@@ -3315,6 +3317,145 @@ annexation_decisions = {
 		}
 	}
 	
+	annexation_CHI_CONQ = {
+		icon = generic_form_nation
+		selectable_mission = yes
+		days_mission_timeout = 90
+		days_re_enable = 3
+		is_good = no
+		highlight_states = {
+			highlight_state_targets = { state = 613 }
+		}
+
+		activation = {
+			NOT = {
+				OR = {
+					is_subject = yes
+					original_tag = SIK
+					original_tag = XSM
+					original_tag = SHX
+					original_tag = PRC
+					original_tag = GXC
+					original_tag = YUN
+					original_tag = CHI
+					original_tag = MAN
+					original_tag = MEN
+					PRC = {
+						exists = yes
+						is_puppet_of = ROOT
+					}
+				}
+			}
+			NOT = { has_government = communism }
+			NOT = { has_country_flag = CHI_OCCUPIED }
+			CHI = { exists = no }
+			613 = {
+				is_owned_and_controlled_by = ROOT
+				is_claim_or_core_of_ROOT = no
+			}
+		}
+
+		cancel_trigger = {
+			OR = {
+				is_subject = yes
+				has_country_flag = CHI_OCCUPIED
+			}
+		}
+
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision annexation_CHI_CONQ"
+			country_event = occupation.160
+		}
+		timeout_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision timeout annexation_CHI_CONQ"
+			if = {
+				limit = {
+					is_ai = yes
+				}
+				country_event = occupation.160
+			}
+			else = {
+				set_country_flag = CHI_OCCUPIED
+			}
+		}
+
+		ai_will_do = {
+			base = 20000
+			modifier = {
+				factor = 0
+				is_subject = yes
+			}
+		}
+	}
+
+	annexation_PRC_CONQ = {
+		icon = generic_form_nation
+		selectable_mission = yes
+		days_mission_timeout = 90
+		days_re_enable = 3
+		is_good = no
+		highlight_states = {
+			highlight_state_targets = { state = 613 }
+		}
+
+		activation = {
+			has_government = communism
+			NOT = {
+				OR = {
+					is_subject = yes
+					original_tag = SIK
+					original_tag = XSM
+					original_tag = SHX
+					original_tag = PRC
+					original_tag = GXC
+					original_tag = YUN
+					original_tag = CHI
+					original_tag = MAN
+					original_tag = MEN
+					CHI = {
+						exists = yes
+						is_puppet_of = ROOT
+					}
+				}
+			}
+			NOT = { has_country_flag = PRC_OCCUPIED }
+			PRC = { exists = no }
+			613 = {
+				is_owned_and_controlled_by = ROOT
+				is_claim_or_core_of_ROOT = no
+			}
+		}
+		cancel_trigger = {
+			OR = {
+				is_subject = yes
+				has_country_flag = PRC_OCCUPIED
+			}
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision annexation_PRC_CONQ"
+			country_event = occupation.162
+		}
+		timeout_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision timeout annexation_PRC_CONQ"
+			if = {
+				limit = {
+					is_ai = yes
+				}
+				country_event = occupation.162
+			}
+			else = {
+				set_country_flag = PRC_OCCUPIED
+			}
+		}
+		ai_will_do = {
+			base = 20000
+			modifier = {
+				factor = 0
+				is_subject = yes
+			}
+		}
+	}
+
 	annexation_MON_CONQ = {
 		icon = generic_form_nation
 		selectable_mission = yes
@@ -3334,6 +3475,8 @@ annexation_decisions = {
 			}
 		}
 		NOT = { has_country_flag = MON_OCCUPIED }
+		NOT = { has_active_mission = annexation_CHI_CONQ }
+		NOT = { has_active_mission = annexation_PRC_CONQ }
 		MON = { exists = no }
 		330 = { 
 				is_owned_and_controlled_by = ROOT 
@@ -3512,6 +3655,8 @@ annexation_decisions = {
 				}
 			}
 			NOT = { has_country_flag = MAN_OCCUPIED }
+			NOT = { has_active_mission = annexation_CHI_CONQ }
+			NOT = { has_active_mission = annexation_PRC_CONQ }
 			MAN = { exists = no }
 			328 = { 
 				is_owned_and_controlled_by = ROOT 
@@ -3742,6 +3887,8 @@ annexation_decisions = {
 			}
 		}
 		NOT = { has_country_flag = TIB_OCCUPIED }
+		NOT = { has_active_mission = annexation_CHI_CONQ }
+		NOT = { has_active_mission = annexation_PRC_CONQ }
 		TIB = { exists = no }
 		322 = { 
 				is_owned_and_controlled_by = ROOT 
@@ -8633,8 +8780,11 @@ annexation_decisions = {
 			}
 		}
 		NOT = { has_country_flag = TAN_OCCUPIED }
+		NOT = { has_active_mission = annexation_CHI_CONQ }
+		NOT = { has_active_mission = annexation_PRC_CONQ }
 		TAN = { exists = no }
-		329 = { 
+		NOT = { has_active_mission = annexation_MON_CONQ }
+		329 = {
 				is_owned_and_controlled_by = ROOT 
 				is_claim_or_core_of_ROOT = no
 			}
@@ -8670,75 +8820,6 @@ annexation_decisions = {
 		}
 	}
 
-	annexation_CHI_CONQ = {
-		icon = generic_form_nation
-		selectable_mission = yes
-		days_mission_timeout = 90
-		days_re_enable = 3
-		is_good = no
-		highlight_states = {
-			highlight_state_targets = { state = 613 }
-		}
-
-		activation = {
-			NOT = {
-				OR = {
-					is_subject = yes
-					original_tag = SIK
-					original_tag = XSM
-					original_tag = SHX
-					original_tag = PRC
-					original_tag = GXC
-					original_tag = YUN
-					original_tag = CHI
-					original_tag = MAN
-					original_tag = MEN
-					PRC = { 
-						exists = yes 
-						is_puppet_of = ROOT
-					}
-				}
-			}
-			NOT = { has_country_flag = CHI_OCCUPIED }
-			CHI = { exists = no }
-			613 = { 
-				is_owned_and_controlled_by = ROOT 
-				is_claim_or_core_of_ROOT = no
-			}
-		}
-
-		cancel_trigger = {
-			OR = {
-				is_subject = yes
-				has_country_flag = CHI_OCCUPIED
-			}
-		}
-
-		complete_effect = {
-			log = "[GetDateText]: [Root.GetName]: Decision annexation_CHI_CONQ"
-			country_event = occupation.160
-		}
-		timeout_effect = {
-			log = "[GetDateText]: [Root.GetName]: Decision timeout annexation_CHI_CONQ"
-			if = {
-				limit = {
-					is_ai = yes
-				}
-				country_event = occupation.160
-			}
-			else = {
-				set_country_flag = CHI_OCCUPIED
-			}
-		}
-
-		ai_will_do = {
-			base = 20000
-			modifier = {
-				factor = 0
-				is_subject = yes
-			}
-		}
-	}
 
 	annexation_SIK_CONQ = {
 		icon = generic_form_nation
@@ -8766,6 +8847,8 @@ annexation_decisions = {
 			}
 		}
 		NOT = { has_country_flag = SIK_OCCUPIED }
+		NOT = { has_active_mission = annexation_CHI_CONQ }
+		NOT = { has_active_mission = annexation_PRC_CONQ }
 		SIK = { exists = no }
 		617 = { 
 				is_owned_and_controlled_by = ROOT 
@@ -8803,73 +8886,6 @@ annexation_decisions = {
 		}
 	}
 
-	annexation_PRC_CONQ = {
-		icon = generic_form_nation
-		selectable_mission = yes
-		days_mission_timeout = 90
-		days_re_enable = 3
-		is_good = no
-		highlight_states = {
-            highlight_state_targets = { state = 622 }
-		}
-
-		activation = {
-			has_government = communism
-		NOT = {
-			OR = {
-				is_subject = yes
-				original_tag = SIK
-				original_tag = XSM
-				original_tag = SHX
-				original_tag = PRC
-				original_tag = GXC
-				original_tag = YUN
-				original_tag = CHI
-				original_tag = MAN
-				original_tag = MEN
-				CHI = { 
-					exists = yes 
-					is_puppet_of = ROOT
-				}
-			}
-		}
-		NOT = { has_country_flag = PRC_OCCUPIED }
-		PRC = { exists = no }
-		622 = { 
-				is_owned_and_controlled_by = ROOT 
-				is_claim_or_core_of_ROOT = no
-			}
-		}
-		cancel_trigger = {
-			OR = {
-			is_subject = yes
-			has_country_flag = PRC_OCCUPIED
-			}
-		}
-		complete_effect = {
-			log = "[GetDateText]: [Root.GetName]: Decision annexation_PRC_CONQ"
-			country_event = occupation.162
-		}
-		timeout_effect = {
-			log = "[GetDateText]: [Root.GetName]: Decision timeout annexation_PRC_CONQ"
-			if = {
-				limit = {
-					is_ai = yes
-				}
-				country_event = occupation.162
-			}
-			else = {
-				set_country_flag = PRC_OCCUPIED
-			}
-		}
-		ai_will_do = {
-			base = 20000
-			modifier = {
-				factor = 0
-				is_subject = yes
-			}
-		}
-	}
 
 	annexation_YUN_CONQ = {
 		icon = generic_form_nation
@@ -8896,6 +8912,8 @@ annexation_decisions = {
 			}
 		}
 		NOT = { has_country_flag = YUN_OCCUPIED }
+		NOT = { has_active_mission = annexation_CHI_CONQ }
+		NOT = { has_active_mission = annexation_PRC_CONQ }
 		YUN = { exists = no }
 		325 = { 
 				is_owned_and_controlled_by = ROOT 
@@ -8906,6 +8924,12 @@ annexation_decisions = {
 			OR = {
 			is_subject = yes
 			has_country_flag = YUN_OCCUPIED
+			AND = {
+				is_ai = yes
+				NOT = { original_tag = JAP }
+				NOT = { has_government = communism }
+				613 = { is_owned_and_controlled_by = ROOT }
+			}
 			}
 		}
 		complete_effect = {
@@ -8929,6 +8953,13 @@ annexation_decisions = {
 			modifier = {
 				factor = 0
 				is_subject = yes
+			}
+			modifier = {
+				factor = 0
+				is_ai = yes
+				NOT = { original_tag = JAP }
+				NOT = { has_government = communism }
+				613 = { is_owned_and_controlled_by = ROOT }
 			}
 		}
 	}
@@ -8958,6 +8989,8 @@ annexation_decisions = {
 			}
 		}
 		NOT = { has_country_flag = GXC_OCCUPIED }
+		NOT = { has_active_mission = annexation_CHI_CONQ }
+		NOT = { has_active_mission = annexation_PRC_CONQ }
 		GXC = { exists = no }
 		594 = { 
 				is_owned_and_controlled_by = ROOT 
@@ -8968,6 +9001,12 @@ annexation_decisions = {
 			OR = {
 			is_subject = yes
 			has_country_flag = GXC_OCCUPIED
+			AND = {
+				is_ai = yes
+				NOT = { original_tag = JAP }
+				NOT = { has_government = communism }
+				613 = { is_owned_and_controlled_by = ROOT }
+			}
 			}
 		}
 		complete_effect = {
@@ -8991,6 +9030,13 @@ annexation_decisions = {
 			modifier = {
 				factor = 0
 				is_subject = yes
+			}
+			modifier = {
+				factor = 0
+				is_ai = yes
+				NOT = { original_tag = JAP }
+				NOT = { has_government = communism }
+				613 = { is_owned_and_controlled_by = ROOT }
 			}
 		}
 	}
@@ -9020,6 +9066,8 @@ annexation_decisions = {
 			}
 		}
 		NOT = { has_country_flag = XSM_OCCUPIED }
+		NOT = { has_active_mission = annexation_CHI_CONQ }
+		NOT = { has_active_mission = annexation_PRC_CONQ }
 		XSM = { exists = no }
 		754 = { 
 				is_owned_and_controlled_by = ROOT 
@@ -9030,6 +9078,12 @@ annexation_decisions = {
 			OR = {
 			is_subject = yes
 			has_country_flag = XSM_OCCUPIED
+			AND = {
+				is_ai = yes
+				NOT = { original_tag = JAP }
+				NOT = { has_government = communism }
+				613 = { is_owned_and_controlled_by = ROOT }
+			}
 			}
 		}
 		complete_effect = {
@@ -9053,6 +9107,13 @@ annexation_decisions = {
 			modifier = {
 				factor = 0
 				is_subject = yes
+			}
+			modifier = {
+				factor = 0
+				is_ai = yes
+				NOT = { original_tag = JAP }
+				NOT = { has_government = communism }
+				613 = { is_owned_and_controlled_by = ROOT }
 			}
 		}
 	}
@@ -9082,6 +9143,8 @@ annexation_decisions = {
 			}
 		}
 		NOT = { has_country_flag = SHX_OCCUPIED }
+		NOT = { has_active_mission = annexation_CHI_CONQ }
+		NOT = { has_active_mission = annexation_PRC_CONQ }
 		SHX = { exists = no }
 		615 = { 
 				is_owned_and_controlled_by = ROOT 
@@ -9092,6 +9155,12 @@ annexation_decisions = {
 			OR = {
 			is_subject = yes
 			has_country_flag = SHX_OCCUPIED
+			AND = {
+				is_ai = yes
+				NOT = { original_tag = JAP }
+				NOT = { has_government = communism }
+				613 = { is_owned_and_controlled_by = ROOT }
+			}
 			}
 		}
 		complete_effect = {
@@ -9115,6 +9184,13 @@ annexation_decisions = {
 			modifier = {
 				factor = 0
 				is_subject = yes
+			}
+			modifier = {
+				factor = 0
+				is_ai = yes
+				NOT = { original_tag = JAP }
+				NOT = { has_government = communism }
+				613 = { is_owned_and_controlled_by = ROOT }
 			}
 		}
 	}
@@ -9174,135 +9250,7 @@ annexation_decisions = {
 		}
 	}
 
-	annexation_CHIUN_CONQ = {
-		icon = generic_form_nation
-		selectable_mission = yes
-		days_mission_timeout = 90
-		days_re_enable = 3
-		is_good = no
-		highlight_states = {
-            highlight_state_targets = { state = 613 }
-		}
 
-		activation = {
-				PRC = { 
-					exists = yes 
-					is_puppet_of = ROOT
-				}
-		NOT = {
-			OR = {
-				is_subject = yes
-				original_tag = SIK
-				original_tag = GXC
-				original_tag = SHX
-				original_tag = YUN
-				original_tag = XSM
-				original_tag = CHI
-				original_tag = MAN
-				original_tag = MEN
-			}
-		}
-		NOT = { has_country_flag = CHIUN_OCCUPIED }
-		613 = { 
-				is_owned_and_controlled_by = ROOT 
-				is_claim_or_core_of_ROOT = no
-			}
-		}
-		cancel_trigger = {
-			OR = {
-			is_subject = yes
-			has_country_flag = CHIUN_OCCUPIED
-			}
-		}
-		complete_effect = {
-			log = "[GetDateText]: [Root.GetName]: Decision annexation_CHIUN_CONQ"
-			country_event = occupation.168
-		}
-		timeout_effect = {
-			log = "[GetDateText]: [Root.GetName]: Decision timeout annexation_CHIUN_CONQ"
-			if = {
-				limit = {
-					is_ai = yes
-				}
-				country_event = occupation.168
-			}
-			else = {
-				set_country_flag = CHIUN_OCCUPIED
-			}
-		}
-		ai_will_do = {
-			base = 20000
-			modifier = {
-				factor = 0
-				is_subject = yes
-			}
-		}
-	}
-
-	annexation_CHIUC_CONQ = {
-		icon = generic_form_nation
-		selectable_mission = yes
-		days_mission_timeout = 90
-		days_re_enable = 3
-		is_good = no
-		highlight_states = {
-            highlight_state_targets = { state = 622 }
-		}
-
-		activation = {
-				CHI = { 
-					exists = yes 
-					is_puppet_of = ROOT
-				}
-		NOT = {
-			OR = {
-				is_subject = yes
-				original_tag = SIK
-				original_tag = GXC
-				original_tag = SHX
-				original_tag = YUN
-				original_tag = XSM
-				original_tag = CHI
-				original_tag = MAN
-				original_tag = MEN
-			}
-		}
-		NOT = { has_country_flag = CHIUC_OCCUPIED }
-		622 = { 
-				is_owned_and_controlled_by = ROOT 
-				is_claim_or_core_of_ROOT = no
-			}
-		}
-		cancel_trigger = {
-			OR = {
-			is_subject = yes
-			has_country_flag = CHIUC_OCCUPIED
-			}
-		}
-		complete_effect = {
-			log = "[GetDateText]: [Root.GetName]: Decision annexation_CHIUC_CONQ"
-			country_event = occupation.169
-		}
-		timeout_effect = {
-			log = "[GetDateText]: [Root.GetName]: Decision timeout annexation_CHIUC_CONQ"
-			if = {
-				limit = {
-					is_ai = yes
-				}
-				country_event = occupation.169
-			}
-			else = {
-				set_country_flag = CHIUC_OCCUPIED
-			}
-		}
-		ai_will_do = {
-			base = 20000
-			modifier = {
-				factor = 0
-				is_subject = yes
-			}
-		}
-	}
 
 	annexation_SOV_CONQ = {
 		icon = generic_form_nation
@@ -10735,7 +10683,7 @@ annexation_decisions = {
 						is_ally_with = ROOT
 					}
 					4 = {
-						owner = GER
+						is_owned_by = GER
 						is_core_of = GER
 					}					
 				}
@@ -10750,7 +10698,7 @@ annexation_decisions = {
 						is_ally_with = ROOT
 					}
 					4 = {
-						owner = BAY
+						is_owned_by = BAY
 						is_core_of = BAY
 					}
 					50 = { 

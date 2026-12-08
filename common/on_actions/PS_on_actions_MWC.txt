@@ -1445,6 +1445,7 @@ on_actions = {
 			if = {
 				limit = {
 					JAP = { owns_state = 561 }
+					MAN = { owns_state = 714 }
 					MAN = { is_subject_of = JAP }
 				}
 				MAN = { transfer_state = 561 }
@@ -1453,6 +1454,7 @@ on_actions = {
 			if = {
 				limit = {
 					JAP = { owns_state = 560 }
+					MAN = { owns_state = 714 }
 					MAN = { is_subject_of = JAP }
 				}
 				MAN = { transfer_state = 560 }
@@ -1461,6 +1463,7 @@ on_actions = {
 			if = {
 				limit = {
 					JAP = { owns_state = 409 }
+					MAN = { owns_state = 714 }
 					MAN = { is_subject_of = JAP }
 				}
 				MAN = { transfer_state = 409 }
@@ -1469,6 +1472,7 @@ on_actions = {
 			if = {
 				limit = {
 					JAP = { owns_state = 408 }
+					MAN = { owns_state = 714 }
 					MAN = { is_subject_of = JAP }
 				}
 				MAN = { transfer_state = 408 }
@@ -1477,10 +1481,36 @@ on_actions = {
 			if = {
 				limit = {
 					JAP = { owns_state = 657 }
+					MAN = { owns_state = 714 }
 					MAN = { is_subject_of = JAP }
 				}
 				MAN = { transfer_state = 657 }
 				JAP = { remove_state_claim = 657 }
+			}
+
+			if = {
+				limit = {
+					TIB = { exists = yes is_ally_with = ROOT owns_state = 757 }
+					RNG = { exists = yes is_puppet_of = ROOT }
+					NOT = { 757 = { is_core_of = RNG } }
+				}
+				RNG = { remove_core_of = 601 }
+			}
+			if = {
+				limit = {
+					TIB = { exists = yes is_ally_with = ROOT owns_state = 757 }
+					CHI = { exists = yes is_puppet_of = ROOT }
+					NOT = { 757 = { is_core_of = CHI } }
+				}
+				CHI = { remove_core_of = 601 }
+			}
+			if = {
+				limit = {
+					TIB = { exists = yes is_ally_with = ROOT owns_state = 757 }
+					PRC = { exists = yes is_puppet_of = ROOT }
+					NOT = { 757 = { is_core_of = PRC } }
+				}
+				PRC = { remove_core_of = 601 }
 			}
 
 			# ============================================================
@@ -1549,8 +1579,26 @@ on_actions = {
 					328 = { is_core_of = MAN }
 				}
 				every_state = {
-					limit = { is_core_of = MEN }
+					limit = {
+						is_core_of = MEN
+						NOT = {
+							OR = {
+								is_core_of = SHX
+								is_core_of = NXM
+							}
+						}
+					}
 					add_core_of = MAN
+				}
+				every_state = {
+					limit = {
+						is_core_of = MEN
+						OR = {
+							is_core_of = SHX
+							is_core_of = NXM
+						}
+					}
+					remove_core_of = MAN
 				}
 			}
 			if = {
@@ -1559,6 +1607,14 @@ on_actions = {
 					limit = { is_core_of = MEN }
 					remove_core_of = MAN
 				}
+			}
+			every_state = {
+				limit = { 
+					is_core_of = MEN 
+					is_owned_by = MON
+					NOT = { is_core_of = MON }
+				}
+				add_core_of = MON
 			}
 
 			# ============================================================

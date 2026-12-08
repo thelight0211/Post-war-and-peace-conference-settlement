@@ -174,7 +174,8 @@ occupation.166.d:0 ""
 occupation.167.d:0 "The frozen vastness of Siberia has been completely overrun by our forces. Despite the harsh winter and enormous distances, the scattered resistance has been crushed. We must now decide what to do with this resource-rich wilderness and how to effectively administer it."
 occupation.168.d:0 ""
 occupation.169.d:0 ""
-
+occupation.170.d:0 "The Netherlands, Belgium and Luxembourg are all under our control through loyal administrations. We can now unite them into a single Benelux state under Dutch leadership."
+occupation.171.d:0 "Estonia, Latvia and Lithuania are all under our control through loyal administrations. We can now unite them into a single Baltic state."
 
 
 fra.partition.2.d:0 "Paris has been captured and the French have been defeated. Now we must decide what to with occupied France."
@@ -406,8 +407,7 @@ annexation_GXC_CONQ:0 "The Fate of Guanxi"
 annexation_XSM_CONQ:0 "The Fate of Xibei San Ma"
 annexation_SHX_CONQ:0 "The Fate of Shanxi"
 annexation_SIB_CONQ:0 "The Fate of Siberia"
-annexation_CHIUC_CONQ:0 "Unification of China"
-annexation_CHIUN_CONQ:0 "Unification of China"
+
 annexation_BRM_CONQ:0 "The Fate of Burma"
 annexation_PHI_CONQ:0 "The Fate of the Phillipines"
 annexation_SIA_CONQ:0 "The Fate of Siam"

@@ -292,6 +292,10 @@ dynamic_puppet_category = {
 							}
 							# Blocca puppet dinamici su clique cinesi
 							AND = {
+								OR = {
+									CHI = { exists = yes }
+									PRC = { exists = yes }
+								}
 								FROM = {
 									AND = {
 										capital_scope = {
@@ -670,18 +674,8 @@ dynamic_puppet_category = {
 					ROOT = { puppet = PREV }
 					drop_cosmetic_tag = yes
 					
-					# Keep isolated states out of redistribution while FROM is at war
-					# and has started accumulating surrender progress.
 					every_state = {
-						limit = {
-							has_state_flag = dec_later_dynamic
-							NOT = {
-								FROM = {
-									surrender_progress > 0
-									has_war = yes
-								}
-							}
-						}
+						limit = { has_state_flag = dec_later_dynamic }
 						clr_state_flag = dec_later_dynamic
 					}
 					every_state = {
