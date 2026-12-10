@@ -533,6 +533,7 @@ country_event = {
 			if = { limit = { YEM = { is_subject_of = GER } } GER = { annex_country = { target = YEM transfer_troops = yes } } }
 			if = { limit = { JOR = { is_subject_of = GER } } GER = { annex_country = { target = JOR transfer_troops = yes } } }
 			if = { limit = { PAL = { is_subject_of = GER } } GER = { annex_country = { target = PAL transfer_troops = yes } } }
+			if = { limit = { ISR = { is_subject_of = GER } } GER = { annex_country = { target = ISR transfer_troops = yes } } }
 			if = { limit = { UAE = { is_subject_of = GER } } GER = { annex_country = { target = UAE transfer_troops = yes } } }
 			if = { limit = { QAT = { is_subject_of = GER } } GER = { annex_country = { target = QAT transfer_troops = yes } } }
 			if = { limit = { KUW = { is_subject_of = GER } } GER = { annex_country = { target = KUW transfer_troops = yes } } }
@@ -600,6 +601,7 @@ country_event = {
 			if = { limit = { NEP = { is_subject_of = GER } } GER = { annex_country = { target = NEP transfer_troops = yes } } }
 			if = { limit = { SRL = { is_subject_of = GER } } GER = { annex_country = { target = SRL transfer_troops = yes } } }
 			if = { limit = { PAK = { is_subject_of = GER } } GER = { annex_country = { target = PAK transfer_troops = yes } } }
+			if = { limit = { BAN = { is_subject_of = GER } } GER = { annex_country = { target = BAN transfer_troops = yes } } }
 		}
 		activate_decision = GER_reichskommissariat_hindustan
 	}
@@ -618,6 +620,7 @@ country_event = {
 			clr_country_flag = NEP_OCCUPIED
 			clr_country_flag = SRL_OCCUPIED
 			clr_country_flag = PAK_OCCUPIED
+			clr_country_flag = BAN_OCCUPIED
 		}
 	}
 	option = {
@@ -632,6 +635,7 @@ country_event = {
 			clr_country_flag = NEP_OCCUPIED
 			clr_country_flag = SRL_OCCUPIED
 			clr_country_flag = PAK_OCCUPIED
+			clr_country_flag = BAN_OCCUPIED
 		}
 	}
 }
@@ -726,6 +730,10 @@ country_event = {
 		hidden_effect = {
 			if = { limit = { INS = { is_subject_of = GER } } GER = { annex_country = { target = INS transfer_troops = yes } } }
 			if = { limit = { MAL = { is_subject_of = GER } } GER = { annex_country = { target = MAL transfer_troops = yes } } }
+			if = { limit = { SNG = { is_subject_of = GER } } GER = { annex_country = { target = SNG transfer_troops = yes } } }
+			if = { limit = { BRN = { is_subject_of = GER } } GER = { annex_country = { target = BRN transfer_troops = yes } } }
+			if = { limit = { SAR = { is_subject_of = GER } } GER = { annex_country = { target = SAR transfer_troops = yes } } }
+			if = { limit = { SAB = { is_subject_of = GER } } GER = { annex_country = { target = SAB transfer_troops = yes } } }
 			if = { limit = { AST = { is_subject_of = GER } } GER = { annex_country = { target = AST transfer_troops = yes } } }
 			if = { limit = { PNG = { is_subject_of = GER } } GER = { annex_country = { target = PNG transfer_troops = yes } } }
 			if = { limit = { NZL = { is_subject_of = GER } } GER = { annex_country = { target = NZL transfer_troops = yes } } }
@@ -741,6 +749,8 @@ country_event = {
 			annex_country = { target = RAA transfer_troops = yes }
 			clr_country_flag = INS_OCCUPIED
 			clr_country_flag = MAL_OCCUPIED
+			clr_country_flag = SNG_OCCUPIED
+			clr_country_flag = BBO_OCCUPIED
 			clr_country_flag = AST_OCCUPIED
 			clr_country_flag = PNG_OCCUPIED
 			clr_country_flag = NZL_OCCUPIED
@@ -752,6 +762,8 @@ country_event = {
 		hidden_effect = {
 			clr_country_flag = INS_OCCUPIED
 			clr_country_flag = MAL_OCCUPIED
+			clr_country_flag = SNG_OCCUPIED
+			clr_country_flag = BBO_OCCUPIED
 			clr_country_flag = AST_OCCUPIED
 			clr_country_flag = PNG_OCCUPIED
 			clr_country_flag = NZL_OCCUPIED
@@ -957,6 +969,13 @@ country_event = {
 			if = { limit = { UKR = { is_subject_of = GER } } GER = { annex_country = { target = UKR transfer_troops = yes } } }
 		}
 		activate_decision = GER_reichskommissariat_ukraine
+		hidden_effect = {
+			if = {
+				limit = { 137 = { is_owned_by = RKU } }
+				GER = { transfer_state = 137 }
+				clr_country_flag = CRI_OCCUPIED
+			}
+		}
 	}
 	option = {
 		name = "Discard the idea"

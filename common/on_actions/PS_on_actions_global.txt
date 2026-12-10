@@ -33,10 +33,18 @@ on_actions = {
 			if = {
 				limit = { NOT = { has_global_flag = road_to_56_is_active } }
 				912 = { set_state_flag = dec_later }
+				1021 = { set_state_flag = dec_later }
+				1054 = { set_state_flag = dec_later }
+				1057 = { set_state_flag = dec_later }
+				988 = { set_state_flag = dec_later }
+				1012 = { set_state_flag = dec_later }
 			}
 			if = {
 				limit = { has_global_flag = road_to_56_is_active }
 				964 = { set_state_flag = dec_later }
+				1142 = { set_state_flag = dec_later }
+				1137 = { set_state_flag = dec_later }
+				445 = { set_state_flag = dec_later }
 			}
 
 			if = {
@@ -76,6 +84,7 @@ on_actions = {
 			39  = { set_state_flag = dec_later }
 			102 = { set_state_flag = dec_later }
 			103 = { set_state_flag = dec_later }
+			163 = { set_state_flag = dec_later }
 			119 = { set_state_flag = dec_later }
 			104 = { set_state_flag = dec_later }
 			551 = { set_state_flag = dec_later }
@@ -85,6 +94,17 @@ on_actions = {
 			66 = { set_state_flag = dec_later }
 			67  = { set_state_flag = dec_later }
 			68 = { set_state_flag = dec_later }
+			137 = { set_state_flag = dec_later }
+			721 = { set_state_flag = dec_later }
+			669 = { set_state_flag = dec_later }
+			410 = { set_state_flag = dec_later }
+			444 = { set_state_flag = dec_later }
+			441 = { set_state_flag = dec_later }
+			787 = { set_state_flag = dec_later }
+			463 = { set_state_flag = dec_later }
+			215 = { set_state_flag = dec_later }
+			216 = { set_state_flag = dec_later }
+			213 = { set_state_flag = dec_later }
 	
 
 			if = {
@@ -105,9 +125,53 @@ on_actions = {
 			ENG = { add_state_claim = 332 }
 			ENG = { add_state_claim = 331 }
 			ENG = { add_state_claim = 326 }
+			ENG = { add_state_claim = 733 }
+			if = {
+				limit = { NOT = { has_global_flag = road_to_56_is_active } }
+				ENG = { add_state_claim = 1021 }
+			}
+			else = {
+				ENG = { add_state_claim = 336 }
+			}
 		}
 	}
 		
+	on_daily_RKB = {
+		effect = {
+			if = {
+				limit = {
+					is_ai = yes
+					is_subject = yes
+					has_war = yes
+				}
+				save_event_target_as = rkb_subject
+				overlord = {
+					save_event_target_as = rkb_overlord
+				}
+				every_controlled_state = {
+					limit = {
+						is_fully_controlled_by = event_target:rkb_subject
+						NOT = { is_owned_by = event_target:rkb_subject }
+						owner = { has_war_with = event_target:rkb_overlord }
+						OR = {
+							state = 16
+							any_neighbor_state = {
+								state = 16
+							}
+						}
+					}
+					set_state_controller_to = event_target:rkb_overlord
+					set_state_province_controller = {
+						controller = event_target:rkb_overlord
+						limit = {
+							tag = event_target:rkb_subject
+						}
+					}
+				}
+			}
+		}
+	}
+
 	on_weekly = {
 		effect = {
 			if = {
@@ -370,6 +434,14 @@ on_actions = {
 						any_country = {
 							is_ai = no
 							pc_is_winner = yes
+						}
+					}
+					NOT = {
+						any_country = {
+							OR = {
+								has_country_flag = true_peace_proposal_host
+								has_country_flag = true_peace_proposal_loser
+							}
 						}
 					}
 				}

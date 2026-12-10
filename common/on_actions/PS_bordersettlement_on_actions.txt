@@ -1,13 +1,130 @@
 on_actions = {
+	# Marca le nazioni i cui confini o rapporti di dipendenza sono cambiati
+	on_state_control_changed = {
+		effect = {
+			ROOT = { set_country_flag = PS_border_check_needed }
+			FROM = { set_country_flag = PS_border_check_needed }
+			FROM.FROM = {
+				owner = { set_country_flag = PS_border_check_needed }
+			}
+		}
+	}
+
+	on_peaceconference_ended = {
+		effect = {
+			ROOT = { set_country_flag = PS_border_check_needed }
+			FROM = { set_country_flag = PS_border_check_needed }
+		}
+	}
+
+	on_peace = {
+		effect = {
+			ROOT = { set_country_flag = PS_border_check_needed }
+		}
+	}
+
+	on_civil_war_end = {
+		effect = {
+			ROOT = { set_country_flag = PS_border_check_needed }
+		}
+	}
+
+	on_annex = {
+		effect = {
+			ROOT = { set_country_flag = PS_border_check_needed }
+		}
+	}
+
+	on_release_as_free = {
+		effect = {
+			ROOT = { set_country_flag = PS_border_check_needed }
+			FROM = { set_country_flag = PS_border_check_needed }
+		}
+	}
+
+	on_release_as_puppet = {
+		effect = {
+			ROOT = { set_country_flag = PS_border_check_needed }
+			FROM = { set_country_flag = PS_border_check_needed }
+		}
+	}
+
+	on_puppet = {
+		effect = {
+			ROOT = { set_country_flag = PS_border_check_needed }
+			FROM = { set_country_flag = PS_border_check_needed }
+		}
+	}
+
+	on_subject_free = {
+		effect = {
+			ROOT = { set_country_flag = PS_border_check_needed }
+			FROM = { set_country_flag = PS_border_check_needed }
+		}
+	}
+
+	on_subject_annexed = {
+		effect = {
+			FROM = { set_country_flag = PS_border_check_needed }
+		}
+	}
+
 	on_weekly = {
 		effect = {
-			ROOT = { country_event = { id = id.settlement.8  days = 1 } }
+			# Border settlement: eseguito solo se confini/soggetti cambiati (o primo avvio) e fuori dal cooldown breve
+			if = {
+				limit = {
+					OR = {
+						has_country_flag = PS_border_check_needed
+						NOT = { has_country_flag = PS_border_init_done }
+					}
+					NOT = { has_country_flag = bureaucratic_cooldown_short }
+					has_civil_war = no
+					NOT = { AND = { surrender_progress > 0 has_war = yes } }
+				}
+				ROOT = { country_event = { id = id.settlement.8 days = 1 } }
+			}
 
-			ROOT = { country_event = { id = id.settlement.15 days = 1 } }
+			# Fix capitale impassabile: schedula solo se la capitale e' effettivamente impassabile
+			if = {
+				limit = {
+					capital_scope = {
+						impassable = yes
+					}
+				}
+				ROOT = { country_event = { id = id.settlement.15 days = 1 } }
+			}
 
-			ROOT = { country_event = { id = id.settlement.11 days = 1 } }
-			ROOT = { country_event = { id = id.settlement.17 days = 1 } }
-			ROOT = { country_event = { id = id.settlement.5  days = 1 } }
+			# Unificazione pacifica dynamic tags: solo per nazioni in pace
+			if = {
+				limit = {
+					has_war = no
+				}
+				ROOT = { country_event = { id = id.settlement.11 days = 1 } }
+			}
+
+			# URSS annette Polonia capitolata se controlla Varsavia (stato 10)
+			if = {
+				limit = {
+					tag = SOV
+					controls_state = 10
+					POL = {
+						exists = yes
+						has_capitulated = yes
+					}
+				}
+				ROOT = { country_event = { id = id.settlement.17 days = 1 } }
+			}
+
+			# Cleanup AI Giappone per warlord cinesi di RNG
+			if = {
+				limit = {
+					is_ai = yes
+					original_tag = JAP
+					RNG = { is_subject_of = ROOT }
+				}
+				ROOT = { country_event = { id = id.settlement.5 days = 1 } }
+			}
 		}
 	}
 }

@@ -397,19 +397,45 @@
 		}
 
 		immediate = {
+			# Pulisce flag di dirty-check e flag residuo da salvataggi precedenti
+			clr_country_flag = PS_border_check_needed
+			set_country_flag = PS_border_init_done
 			if = {
 				limit = {
-					NOT = {
-						has_country_flag = PS_calculated_delay
+					has_country_flag = PS_calculated_delay
+				}
+				clr_country_flag = PS_calculated_delay
+			}
+
+			# Early-exit: se non esiste alcuno stato non-costiero eleggibile, salta tutto
+			if = {
+				limit = {
+					any_owned_state = {
+						is_fully_controlled_by = ROOT
+						is_coastal = no
+						NOT = { is_in_home_area = no }
 					}
 				}
+
 				every_owned_state = {
 					limit = {
 						has_state_flag = connected_via_con
 					}
 					clr_state_flag = connected_via_con
 				}
-				# ex-id.settlement.6: marca stati connessi esclusivamente via soggetti/overlord
+
+				# Pre-seeding stati costieri (eseguito una sola volta prima del loop)
+				every_owned_state = {
+					limit = {
+						is_fully_controlled_by = ROOT
+						is_coastal = yes
+						NOT = { is_in_home_area = no }
+					}
+					set_state_flag = connected_via_con
+					clr_state_flag = Land_locked_state
+				}
+
+				# ex-id.settlement.6: marca stati connessi esclusivamente via soggetti/overlord o warlord/stesso original_tag
 				every_owned_state = {
 					limit = {
 						is_coastal = no
@@ -468,62 +494,51 @@
 					set_state_flag = connected_via_con
 					clr_state_flag = Land_locked_state
 				}
-				set_country_flag = PS_calculated_delay
-			}
 
-			every_owned_state = {
-				limit = {
-					is_fully_controlled_by = ROOT
-					NOT = {
-						is_in_home_area = no
-					}
-					NOT = {
-						has_state_flag = connected_via_con
-					}
-					OR = {
-						is_coastal = yes
-						any_neighbor_state = {
-							is_owned_by = ROOT
-							has_state_flag = connected_via_con
+				# Flood-fill BFS sincrono in un singolo tick (elimina ritardi multi-giorno e collisioni con on_weekly)
+				while_loop_effect = {
+					limit = {
+						any_owned_state = {
+							is_fully_controlled_by = ROOT
+							NOT = {
+								is_in_home_area = no
+							}
+							NOT = {
+								has_state_flag = connected_via_con
+							}
+							any_neighbor_state = {
+								is_owned_by = ROOT
+								has_state_flag = connected_via_con
+							}
 						}
 					}
+					every_owned_state = {
+						limit = {
+							is_fully_controlled_by = ROOT
+							NOT = {
+								is_in_home_area = no
+							}
+							NOT = {
+								has_state_flag = connected_via_con
+							}
+							any_neighbor_state = {
+								is_owned_by = ROOT
+								has_state_flag = connected_via_con
+							}
+						}
+						set_state_flag = connected_via_con
+						clr_state_flag = Land_locked_state
+					}
 				}
-				set_state_flag = connected_via_con
-				clr_state_flag = Land_locked_state
-			}
 
-			if = {
-				limit = {
-					any_owned_state = {
-						is_fully_controlled_by = ROOT
-						NOT = {
-							is_in_home_area = no
-						}
-						NOT = {
-							has_state_flag = connected_via_con
-						}
-						any_neighbor_state = {
-							is_owned_by = ROOT
-							has_state_flag = connected_via_con
-						}
+				if = {
+					limit = {
+						NOT = { AND = { surrender_progress > 0 has_war = yes } }
+					}
+					country_event = {
+						id = id.settlement.1
 					}
 				}
-				country_event = {
-					id = id.settlement.8
-					days = 1
-				}
-			}
-			else_if = {
-				limit = {
-					NOT = { AND = { surrender_progress > 0 has_war = yes } } 
-				}
-				clr_country_flag = PS_calculated_delay
-				country_event = {
-					id = id.settlement.1
-				}
-			}
-			else = {
-				clr_country_flag = PS_calculated_delay
 			}
 		}
 	}

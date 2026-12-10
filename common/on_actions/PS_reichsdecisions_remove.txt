@@ -547,6 +547,7 @@ on_actions = {
 						set_country_flag = NEP_OCCUPIED
 						set_country_flag = SRL_OCCUPIED
 						set_country_flag = PAK_OCCUPIED
+						set_country_flag = BAN_OCCUPIED
 						set_country_flag = RHD_decided
 						country_event = rkoccupation.13
 					}
@@ -605,6 +606,8 @@ on_actions = {
 					GER = {
 						set_country_flag = INS_OCCUPIED
 						set_country_flag = MAL_OCCUPIED
+						set_country_flag = SNG_OCCUPIED
+						set_country_flag = BBO_OCCUPIED
 						set_country_flag = AST_OCCUPIED
 						set_country_flag = PNG_OCCUPIED
 						set_country_flag = NZL_OCCUPIED

@@ -333,6 +333,9 @@ dynamic_puppet_category = {
 									state = 116  # Malta
 									state = 118 # Gibraltar
 									state = 177 # Baleari
+									state = 163 # Zadar
+									state = 852 # Istria
+									state = 736 # Litorale
 								}
 							}
 
@@ -343,6 +346,13 @@ dynamic_puppet_category = {
 							OR = {
 								AND = { ROOT = { has_country_flag = POL_OCCUPIED } FROM = { tag = POL } }
 								AND = { ROOT = { has_country_flag = UKR_OCCUPIED } FROM = { tag = UKR } }
+								AND = { ROOT = { has_country_flag = CRI_OCCUPIED } FROM = { tag = CRI } }
+								AND = { ROOT = { has_country_flag = TML_OCCUPIED } FROM = { tag = TML } }
+								AND = { ROOT = { has_country_flag = WPG_OCCUPIED } FROM = { tag = WPG } }
+								AND = { ROOT = { has_country_flag = BLC_OCCUPIED } FROM = { tag = BLC } }
+								AND = { ROOT = { has_country_flag = MLD_OCCUPIED } FROM = { tag = MLD } }
+								AND = { ROOT = { has_country_flag = KAS_OCCUPIED } FROM = { tag = KAS } }
+								AND = { ROOT = { has_country_flag = KAR_OCCUPIED } FROM = { tag = KAR } }
 								AND = { ROOT = { has_country_flag = HOL_OCCUPIED } FROM = { tag = HOL } }
 								AND = { ROOT = { has_country_flag = SOV_OCCUPIED } FROM = { tag = SOV } }
 								AND = { ROOT = { has_country_flag = NOR_OCCUPIED } FROM = { tag = NOR } }
@@ -407,6 +417,8 @@ dynamic_puppet_category = {
 								AND = { ROOT = { has_country_flag = YEM_OCCUPIED } FROM = { tag = YEM } }
 								AND = { ROOT = { has_country_flag = JOR_OCCUPIED } FROM = { tag = JOR } }
 								AND = { ROOT = { has_country_flag = PAL_OCCUPIED } FROM = { tag = PAL } }
+								AND = { ROOT = { has_country_flag = PAL_OCCUPIED } FROM = { tag = ISR } }
+								AND = { ROOT = { has_country_flag = CYP_OCCUPIED } FROM = { tag = CYP } }
 								AND = { ROOT = { has_country_flag = UAE_OCCUPIED } FROM = { tag = UAE } }
 								AND = { ROOT = { has_country_flag = QAT_OCCUPIED } FROM = { tag = QAT } }
 								AND = { ROOT = { has_country_flag = KUW_OCCUPIED } FROM = { tag = KUW } }
@@ -419,11 +431,12 @@ dynamic_puppet_category = {
 								AND = { ROOT = { has_country_flag = AFG_OCCUPIED } FROM = { tag = AFG } }
 								AND = { ROOT = { has_country_flag = TIB_OCCUPIED } FROM = { tag = TIB } }
 								AND = { ROOT = { has_country_flag = BRM_OCCUPIED } FROM = { tag = BRM } }
-								AND = { ROOT = { has_country_flag = IND_OCCUPIED } FROM = { tag = IND } }
+								AND = { ROOT = { has_country_flag = IND_OCCUPIED } FROM = { tag = RAJ } }
 								AND = { ROOT = { has_country_flag = BHU_OCCUPIED } FROM = { tag = BHU } }
 								AND = { ROOT = { has_country_flag = NEP_OCCUPIED } FROM = { tag = NEP } }
 								AND = { ROOT = { has_country_flag = SRL_OCCUPIED } FROM = { tag = SRL } }
 								AND = { ROOT = { has_country_flag = PAK_OCCUPIED } FROM = { tag = PAK } }
+								AND = { ROOT = { has_country_flag = BAN_OCCUPIED } FROM = { tag = BAN } }
 								AND = { ROOT = { has_country_flag = MON_OCCUPIED } FROM = { tag = MON } }
 								AND = { ROOT = { has_country_flag = MAN_OCCUPIED } FROM = { tag = MAN } }
 								AND = { ROOT = { has_country_flag = KOR_OCCUPIED } FROM = { tag = KOR } }
@@ -440,6 +453,10 @@ dynamic_puppet_category = {
 								AND = { ROOT = { has_country_flag = LAO_OCCUPIED } FROM = { tag = LAO } }
 								AND = { ROOT = { has_country_flag = INS_OCCUPIED } FROM = { tag = INS } }
 								AND = { ROOT = { has_country_flag = MAL_OCCUPIED } FROM = { tag = MAL } }
+								AND = { ROOT = { has_country_flag = SNG_OCCUPIED } FROM = { tag = SNG } }
+								AND = { ROOT = { has_country_flag = BBO_OCCUPIED } FROM = { tag = BRN } }
+								AND = { ROOT = { has_country_flag = BBO_OCCUPIED } FROM = { tag = SAR } }
+								AND = { ROOT = { has_country_flag = BBO_OCCUPIED } FROM = { tag = SAB } }
 								AND = { ROOT = { has_country_flag = AST_OCCUPIED } FROM = { tag = AST } }
 								AND = { ROOT = { has_country_flag = PNG_OCCUPIED } FROM = { tag = PNG } }
 								AND = { ROOT = { has_country_flag = NZL_OCCUPIED } FROM = { tag = NZL } }
@@ -500,6 +517,21 @@ dynamic_puppet_category = {
 		}
 
 		complete_effect = {
+			if = {
+				limit = { FROM = { original_tag = SPR } }
+				every_state = {
+					limit = {
+						OR = {
+							region = 41
+							region = 209
+							region = 210
+						}
+						NOT = { is_core_of = POR }
+						NOT = { state = 118 }
+					}
+					add_core_of = FROM
+				}
+			}
 			set_variable = { ROOT_from_states_count = 0 }
 			every_owned_state = {
 				limit = {

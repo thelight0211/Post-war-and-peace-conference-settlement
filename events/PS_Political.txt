@@ -159,7 +159,6 @@ country_event = {
 					OR = {
 						any_neighbor_state = { is_owned_by = ROOT }
 						is_coastal = yes
-					}
 						FROM = { is_ai = no }
 					}
 					NOT = { has_state_flag = KR_keeping_state@FROM }
@@ -176,7 +175,8 @@ country_event = {
 					is_core_of = ROOT
 					NOT = { has_state_flag = KR_keeping_state@FROM }
 				}
-					ROOT = { transfer_state = PREV }
+				ROOT = { transfer_state = PREV }
 			}
 		}
 	}
+}
