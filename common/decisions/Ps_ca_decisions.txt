@@ -24,7 +24,7 @@ ca_decision_category = {
 		}
 
 		ai_will_do = {
-			factor = 100
+			base = 20000
 		}
 
 		complete_effect = {
@@ -133,7 +133,7 @@ ca_decision_category = {
 		}
 
 		ai_will_do = {
-			factor = 100
+			base = 20000
 		}
 
 		complete_effect = {
@@ -244,7 +244,7 @@ ca_decision_category = {
 			has_country_flag = WesternAfrica_decided
 		}
 		ai_will_do = {
-			factor = 100
+			base = 20000
 		}
 		complete_effect = {
 			hidden_effect = {
@@ -348,7 +348,7 @@ ca_decision_category = {
 			has_country_flag = EquatorialAfrica_decided
 		}
 		ai_will_do = {
-			factor = 100
+			base = 20000
 		}
 		complete_effect = {
 			hidden_effect = {
@@ -453,7 +453,7 @@ ca_decision_category = {
 			has_country_flag = CentralAfrica_decided
 		}
 		ai_will_do = {
-			factor = 100
+			base = 20000
 		}
 		complete_effect = {
 			hidden_effect = {
@@ -551,7 +551,7 @@ ca_decision_category = {
 			has_country_flag = Rhodesia_decided
 		}
 		ai_will_do = {
-			factor = 100
+			base = 20000
 		}
 		complete_effect = {
 			hidden_effect = {
@@ -647,7 +647,7 @@ ca_decision_category = {
 			has_country_flag = LakeVictoria_decided
 		}
 		ai_will_do = {
-			factor = 100
+			base = 20000
 		}
 		complete_effect = {
 			hidden_effect = {
@@ -741,7 +741,7 @@ ca_decision_category = {
 			has_country_flag = Sirte_decided
 		}
 		ai_will_do = {
-			factor = 100
+			base = 20000
 		}
 		complete_effect = {
 			hidden_effect = {
@@ -836,7 +836,7 @@ ca_decision_category = {
 			has_country_flag = HornOfAfrica_decided
 		}
 		ai_will_do = {
-			factor = 100
+			base = 20000
 		}
 		complete_effect = {
 			hidden_effect = {
