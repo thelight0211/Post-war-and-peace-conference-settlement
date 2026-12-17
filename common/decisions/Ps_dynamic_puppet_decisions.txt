@@ -513,7 +513,7 @@ dynamic_puppet_category = {
 		days_remove = 0
 		
 		ai_will_do = {
-			factor = 100
+			base = 20000
 		}
 
 		complete_effect = {

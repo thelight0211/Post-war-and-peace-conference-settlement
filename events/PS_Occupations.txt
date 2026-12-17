@@ -11348,6 +11348,9 @@ country_event = {
 						owner = {
 							is_subject_of = ROOT
 							NOT = { is_colony_or_reickskommissariat = yes }
+							NOT = { tag = NEP }
+							NOT = { tag = BAN }
+							NOT = { tag = TIB }
 						}
 						NOT = {
 							owner = {
@@ -11513,20 +11516,29 @@ country_event = {
 				remove_all_claims = yes
 			}
 		}
-		# 7. Madras States (982)
-		if = {
+		# 7. Madras States (982, 423, 424)
+		every_state = {
 			limit = {
-				982 = {
-					OR = {
-						is_fully_controlled_by = ROOT
-						owner = { is_subject_of = ROOT NOT = { is_colony_or_reickskommissariat = yes } }
-					}
-					NOT = { is_core_of = ROOT }
-					NOT = { is_claimed_by = ROOT }
-					NOT = { has_state_flag = dec_later }
+				OR = {
+					state = 982
+					state = 423
+					state = 424
 				}
+				OR = {
+					is_fully_controlled_by = ROOT
+					owner = { is_subject_of = ROOT NOT = { is_colony_or_reickskommissariat = yes } }
+				}
+				NOT = { is_core_of = ROOT }
+				NOT = { is_claimed_by = ROOT }
+				NOT = { has_state_flag = dec_later }
 			}
-			RAS = { add_state_core = 982 transfer_state = 982 }
+			RAS = {
+				add_state_core = PREV
+				transfer_state = PREV
+			}
+		}
+		if = {
+			limit = { RAS = { exists = yes } }
 			puppet = RAS
 			RAS = {
 				if = { limit = { has_game_rule = { rule = RULE_LOAD_GENERIC_FOCUS_PUPPET option = Disable } } load_focus_tree = generic_focus remove_all_ideas = yes }
@@ -11594,6 +11606,8 @@ country_event = {
 						state = 991
 						state = 983
 						state = 982
+						state = 423
+						state = 424
 						state = 990
 						state = 985
 					}
@@ -11613,6 +11627,9 @@ country_event = {
 							NOT = { tag = RAS }
 							NOT = { tag = MPU }
 							NOT = { tag = SKK }
+							NOT = { tag = NEP }
+							NOT = { tag = BAN }
+							NOT = { tag = TIB }
 						}
 						NOT = {
 							owner = {
@@ -11953,6 +11970,97 @@ country_event = {
 			}
 			drop_cosmetic_tag = yes
 			remove_all_claims = yes
+		}
+	}
+	option = {
+		name = "Establish a Greater Nepal including Sikkim."
+		trigger = {
+			is_ai = no
+			OR = {
+				AND = {
+					NOT = { has_global_flag = road_to_56_is_active }
+					985 = {
+						OR = {
+							is_fully_controlled_by = ROOT
+							owner = { is_subject_of = ROOT NOT = { is_colony_or_reickskommissariat = yes } }
+						}
+						NOT = { is_core_of = ROOT }
+						NOT = { is_claimed_by = ROOT }
+					}
+				}
+				AND = {
+					has_global_flag = road_to_56_is_active
+					1013 = {
+						OR = {
+							is_fully_controlled_by = ROOT
+							owner = { is_subject_of = ROOT NOT = { is_colony_or_reickskommissariat = yes } }
+						}
+						NOT = { is_core_of = ROOT }
+						NOT = { is_claimed_by = ROOT }
+					}
+				}
+			}
+		}
+		every_state = {
+			limit = {
+				is_core_of = NEP
+				OR = {
+					is_fully_controlled_by = ROOT
+					AND = {
+						owner = {
+							is_subject_of = ROOT
+							NOT = { is_colony_or_reickskommissariat = yes }
+						}
+						NOT = {
+							owner = {
+								capital_scope = {
+									is_core_of = NEP
+								}
+							}
+						}
+					}
+				}
+				NOT = { is_core_of = ROOT }
+				NOT = { is_claimed_by = ROOT }
+				NOT = { has_state_flag = dec_later }
+			}
+			NEP = { transfer_state = PREV }
+		}
+		puppet = NEP
+		NEP = {
+			if = {
+				limit = {
+					has_game_rule = { rule = RULE_LOAD_GENERIC_FOCUS_PUPPET option = Disable }
+				}
+				load_focus_tree = generic_focus
+				remove_all_ideas = yes
+			}
+			drop_cosmetic_tag = yes
+			remove_all_claims = yes
+		}
+		every_state = {
+			limit = {
+				OR = {
+					AND = {
+						NOT = { has_global_flag = road_to_56_is_active }
+						state = 985
+					}
+					AND = {
+						has_global_flag = road_to_56_is_active
+						state = 1013
+					}
+				}
+				OR = {
+					is_fully_controlled_by = ROOT
+					owner = { is_subject_of = ROOT NOT = { is_colony_or_reickskommissariat = yes } }
+				}
+				NOT = { is_core_of = ROOT }
+				NOT = { is_claimed_by = ROOT }
+			}
+			NEP = {
+				transfer_state = PREV
+				add_state_claim = PREV
+			}
 		}
 	}
 	option = {
@@ -18104,6 +18212,76 @@ country_event = {
 		}
 	}
 	option = {
+		name = "Establish a united Bengal."
+		trigger = {
+			is_ai = no
+			431 = {
+				OR = {
+					is_fully_controlled_by = ROOT
+					owner = { is_subject_of = ROOT NOT = { is_colony_or_reickskommissariat = yes } }
+				}
+				NOT = { is_core_of = ROOT }
+				NOT = { is_claimed_by = ROOT }
+			}
+		}
+		BAN = {
+			add_state_core = 430
+		}
+		every_state = {
+			limit = {
+				is_core_of = BAN
+				OR = {
+					is_fully_controlled_by = ROOT
+					AND = {
+						owner = {
+							is_subject_of = ROOT
+							NOT = { is_colony_or_reickskommissariat = yes }
+						}
+						NOT = {
+							owner = {
+								capital_scope = {
+									is_core_of = BAN
+								}
+							}
+						}
+					}
+				}
+				NOT = { is_core_of = ROOT }
+				NOT = { is_claimed_by = ROOT }
+				NOT = { has_state_flag = dec_later }
+			}
+			BAN = { transfer_state = PREV }
+		}
+		puppet = BAN
+		BAN = {
+			if = {
+				limit = {
+					has_game_rule = { rule = RULE_LOAD_GENERIC_FOCUS_PUPPET option = Disable }
+				}
+				load_focus_tree = generic_focus
+				remove_all_ideas = yes
+			}
+			drop_cosmetic_tag = yes
+			remove_all_claims = yes
+		}
+		if = {
+			limit = {
+				431 = {
+					OR = {
+						is_fully_controlled_by = ROOT
+						owner = { is_subject_of = ROOT NOT = { is_colony_or_reickskommissariat = yes } }
+					}
+					NOT = { is_core_of = ROOT }
+					NOT = { is_claimed_by = ROOT }
+				}
+			}
+			BAN = {
+				transfer_state = 431
+				add_state_claim = 431
+			}
+		}
+	}
+	option = {
 		name = "Maintain Military occupation."
 		trigger = { is_ai = no }
 		set_country_flag = BAN_OCCUPIED
@@ -20259,205 +20437,143 @@ country_event = { #Central American Federation
 	}
 }
 
-country_event = { #Regional Chinese Administration
+country_event = { #Arunachal Pradesh
 	id = occupation.188
 	immediate = { log = "[GetDateText]: [Root.GetName]: event occupation.188" }
-	title = "Administration of Occupied China"
+	title = "Occupation of Arunachal Pradesh"
 	desc = occupation.188.d
 	is_triggered_only = yes
 
 	option = {
-		name = "Establish a regional Chinese administration."
-		ai_chance = { factor = 95 }
+		name = "Give it to India."
+		trigger = {
+			RAJ = {
+				exists = yes
+				is_ally_with = ROOT
+			}
+		}
+		ai_chance = {
+			factor = 95
+			modifier = {
+				factor = 0
+				has_global_flag = road_to_56_is_active
+				TIB = {
+					exists = yes
+					is_ally_with = ROOT
+				}
+			}
+		}
 		if = {
-			limit = { has_government = communism }
-			create_dynamic_country = {
-				original_tag = PRC
-				save_event_target_as = ps_new_china
-				every_state = {
-					limit = {
-						is_core_of = CHI
-						is_owned_and_controlled_by = ROOT
-						NOT = { is_core_of = ROOT }
-						NOT = { is_claimed_by = ROOT }
-						NOT = { has_state_flag = dec_later }
-						NOT = {
-							OR = {
-								is_core_of = MAN
-								is_core_of = SIK
-								is_core_of = TIB
-								is_core_of = MON
-								is_core_of = TAN
-							}
+			limit = {
+				434 = {
+					OR = {
+						is_fully_controlled_by = ROOT
+						owner = {
+							is_subject_of = ROOT
+							NOT = { is_colony_or_reickskommissariat = yes }
 						}
 					}
-					event_target:ps_new_china = {
-						add_state_core = PREV
-						transfer_state = PREV
-					}
+					NOT = { is_core_of = ROOT }
+					NOT = { is_claimed_by = ROOT }
+				}
+			}
+			RAJ = {
+				add_state_core = 434
+				transfer_state = 434
+			}
+		}
+	}
+	option = {
+		name = "Give it to Tibet."
+		trigger = {
+			TIB = {
+				exists = yes
+				is_ally_with = ROOT
+			}
+		}
+		ai_chance = {
+			factor = 95
+			modifier = {
+				factor = 0
+				NOT = { has_global_flag = road_to_56_is_active }
+				RAJ = {
+					exists = yes
+					is_ally_with = ROOT
 				}
 			}
 		}
-		else = {
-			create_dynamic_country = {
-				original_tag = CHI
-				save_event_target_as = ps_new_china
-				every_state = {
-					limit = {
-						is_core_of = CHI
-						is_owned_and_controlled_by = ROOT
-						NOT = { is_core_of = ROOT }
-						NOT = { is_claimed_by = ROOT }
-						NOT = { has_state_flag = dec_later }
-						NOT = {
-							OR = {
-								is_core_of = MAN
-								is_core_of = SIK
-								is_core_of = TIB
-								is_core_of = MON
-								is_core_of = TAN
-							}
+		if = {
+			limit = {
+				434 = {
+					OR = {
+						is_fully_controlled_by = ROOT
+						owner = {
+							is_subject_of = ROOT
+							NOT = { is_colony_or_reickskommissariat = yes }
 						}
 					}
-					event_target:ps_new_china = {
-						add_state_core = PREV
-						transfer_state = PREV
-					}
+					NOT = { is_core_of = ROOT }
+					NOT = { is_claimed_by = ROOT }
+				}
+			}
+			TIB = {
+				add_state_claim = 434
+				transfer_state = 434
+			}
+		}
+	}
+	option = {
+		name = "Give it to China."
+		trigger = {
+			OR = {
+				CHI = { exists = yes is_ally_with = ROOT }
+				PRC = { exists = yes is_ally_with = ROOT }
+			}
+		}
+		ai_chance = {
+			factor = 95
+			modifier = {
+				factor = 0
+				OR = {
+					RAJ = { exists = yes is_ally_with = ROOT }
+					TIB = { exists = yes is_ally_with = ROOT }
 				}
 			}
 		}
-		puppet = event_target:ps_new_china
-		event_target:ps_new_china = {
-			if = {
-				limit = {
-					NOT = { has_global_flag = road_to_56_is_active }
-					owns_state = 1035
+		if = {
+			limit = {
+				434 = {
+					OR = {
+						is_fully_controlled_by = ROOT
+						owner = {
+							is_subject_of = ROOT
+							NOT = { is_colony_or_reickskommissariat = yes }
+						}
+					}
+					NOT = { is_core_of = ROOT }
+					NOT = { is_claimed_by = ROOT }
 				}
-				set_capital = { state = 1035 }
-				set_cosmetic_tag = PS_CHINA_NANJING
-			}
-			else_if = {
-				limit = {
-					has_global_flag = road_to_56_is_active
-					owns_state = 1114
-				}
-				set_capital = { state = 1114 }
-				set_cosmetic_tag = PS_CHINA_NANJING
-			}
-			else_if = {
-				limit = { owns_state = 608 }
-				set_capital = { state = 608 }
-				set_cosmetic_tag = PS_CHINA_BEIPING
-			}
-			else_if = {
-				limit = { owns_state = 613 }
-				set_capital = { state = 613 }
-				set_cosmetic_tag = PS_CHINA_SHANGHAI
-			}
-			else_if = {
-				limit = {
-					NOT = { has_global_flag = road_to_56_is_active }
-					owns_state = 1037
-				}
-				set_capital = { state = 1037 }
-				set_cosmetic_tag = PS_CHINA_CHONGQING
-			}
-			else_if = {
-				limit = {
-					has_global_flag = road_to_56_is_active
-					owns_state = 1116
-				}
-				set_capital = { state = 1116 }
-				set_cosmetic_tag = PS_CHINA_CHONGQING
-			}
-			else_if = {
-				limit = {
-					NOT = { has_global_flag = road_to_56_is_active }
-					owns_state = 1036
-				}
-				set_capital = { state = 1036 }
-				set_cosmetic_tag = PS_CHINA_WUHAN
-			}
-			else_if = {
-				limit = {
-					has_global_flag = road_to_56_is_active
-					owns_state = 1115
-				}
-				set_capital = { state = 1115 }
-				set_cosmetic_tag = PS_CHINA_WUHAN
-			}
-			else_if = {
-				limit = { owns_state = 592 }
-				set_capital = { state = 592 }
-				set_cosmetic_tag = PS_CHINA_GUANGZHOU
-			}
-			else_if = {
-				limit = {
-					NOT = { has_global_flag = road_to_56_is_active }
-					owns_state = 1041
-				}
-				set_capital = { state = 1041 }
-				set_cosmetic_tag = PS_CHINA_CHENGDU
-			}
-			else_if = {
-				limit = {
-					has_global_flag = road_to_56_is_active
-					owns_state = 1120
-				}
-				set_capital = { state = 1120 }
-				set_cosmetic_tag = PS_CHINA_CHENGDU
-			}
-			else_if = {
-				limit = { owns_state = 744 }
-				set_capital = { state = 744 }
-				set_cosmetic_tag = PS_CHINA_XIAN
-			}
-			else_if = {
-				limit = { owns_state = 615 }
-				set_capital = { state = 615 }
-				set_cosmetic_tag = PS_CHINA_TAIYUAN
-			}
-			else_if = {
-				limit = {
-					NOT = { has_global_flag = road_to_56_is_active }
-					owns_state = 1038
-				}
-				set_capital = { state = 1038 }
-				set_cosmetic_tag = PS_CHINA_JINAN
-			}
-			else_if = {
-				limit = {
-					has_global_flag = road_to_56_is_active
-					owns_state = 1117
-				}
-				set_capital = { state = 1117 }
-				set_cosmetic_tag = PS_CHINA_JINAN
-			}
-			else_if = {
-				limit = { owns_state = 602 }
-				set_capital = { state = 602 }
-				set_cosmetic_tag = PS_CHINA_CHANGSHA
-			}
-			else_if = {
-				limit = { owns_state = 325 }
-				set_capital = { state = 325 }
-				set_cosmetic_tag = PS_CHINA_KUNMING
-			}
-			else = {
-				set_cosmetic_tag = PS_CHINA_PROVISIONAL
 			}
 			if = {
-				limit = { has_game_rule = { rule = RULE_LOAD_GENERIC_FOCUS_PUPPET option = Disable } }
-				load_focus_tree = generic_focus
-				remove_all_ideas = yes
+				limit = { PRC = { exists = yes is_ally_with = ROOT } }
+				PRC = {
+					add_state_claim = 434
+					transfer_state = 434
+				}
 			}
-			remove_all_claims = yes
+			else_if = {
+				limit = { CHI = { exists = yes is_ally_with = ROOT } }
+				CHI = {
+					add_state_claim = 434
+					transfer_state = 434
+				}
+			}
 		}
 	}
 	option = {
 		name = "Maintain Military occupation."
 		trigger = { is_ai = no }
-		set_country_flag = CHI_REGIONAL_OCCUPIED
+		set_country_flag = ARP_OCCUPIED
 	}
 	option = {
 		name = "Do nothing for now"
@@ -20594,6 +20710,133 @@ country_event = {			# - Actual Partition Event
 			drop_cosmetic_tag = yes
 			remove_all_claims = yes
 			add_state_core = 16
+		}
+	}
+
+	option = {
+		name = "Partition France into North and South."
+		trigger = {
+			is_ai = no
+			OR = {
+				owns_state = 21
+				any_subject_country = { owns_state = 21 }
+			}
+			OR = {
+				owns_state = 16
+				any_subject_country = { owns_state = 16 }
+			}
+		}
+		IF = {
+			limit = {
+				OR = {
+					owns_state = 21
+					any_subject_country = { owns_state = 21 }
+				}
+			}
+			every_state = {
+				limit = {
+					region = 20
+				}
+				OCC = {
+					add_state_core = PREV
+				}
+			}
+			every_state = {
+				limit = {
+					is_core_of = OCC
+					OR = {
+						is_fully_controlled_by = ROOT
+						AND = {
+							owner = {
+								is_subject_of = ROOT
+								NOT = { is_colony_or_reickskommissariat = yes }
+							}
+							NOT = {
+								owner = {
+									capital_scope = {
+										is_core_of = OCC
+									}
+								}
+							}
+						}
+					}
+					NOT = { is_core_of = ROOT }
+					NOT = { is_claimed_by = ROOT }
+					NOT = { has_state_flag = dec_later }
+				}
+				OCC = {
+					transfer_state = PREV
+					add_state_core = PREV
+				}
+			}
+			if = {
+				limit = { OCC = { exists = yes } }
+				puppet = OCC
+				OCC = {
+					if = {
+						limit = {
+							has_game_rule = { rule = RULE_LOAD_GENERIC_FOCUS_PUPPET option = Disable }
+						}
+						load_focus_tree = generic_focus
+						remove_all_ideas = yes
+					}
+					drop_cosmetic_tag = yes
+					remove_all_claims = yes
+				}
+			}
+		}
+		IF = {
+			limit = {
+				OR = {
+					owns_state = 16
+					any_subject_country = { owns_state = 16 }
+				}
+			}
+			every_state = {
+				limit = {
+					is_core_of = FRA
+					OR = {
+						is_fully_controlled_by = ROOT
+						AND = {
+							owner = {
+								is_subject_of = ROOT
+								NOT = { is_colony_or_reickskommissariat = yes }
+								NOT = { tag = OCC }
+								NOT = { tag = RKB }
+							}
+							NOT = {
+								owner = {
+									capital_scope = {
+										is_core_of = FRA
+									}
+								}
+							}
+						}
+					}
+					NOT = { is_core_of = ROOT }
+					NOT = { is_claimed_by = ROOT }
+					NOT = { has_state_flag = dec_later }
+				}
+				FRA = {
+					transfer_state = PREV
+					add_state_core = PREV
+				}
+			}
+			if = {
+				limit = { FRA = { exists = yes } }
+				puppet = FRA
+				FRA = {
+					if = {
+						limit = {
+							has_game_rule = { rule = RULE_LOAD_GENERIC_FOCUS_PUPPET option = Disable }
+						}
+						load_focus_tree = generic_focus
+						remove_all_ideas = yes
+					}
+					drop_cosmetic_tag = yes
+					remove_all_claims = yes
+				}
+			}
 		}
 	}
 
@@ -24558,7 +24801,11 @@ country_event = {			#Silesia
 		}
 		name = "Return Silesia to Germany"
 		ai_chance = {
-			factor = 0
+			base = 50
+			modifier = {
+				factor = 0
+				NOT = { GER = { owns_state = 63 } }
+			}
 		}
 		IF = {
 			limit = {
@@ -24587,7 +24834,11 @@ country_event = {			#Silesia
 		}
 		name = "Return Silesia to Prussia"
 		ai_chance = {
-			factor = 0
+			base = 50
+			modifier = {
+				factor = 0
+				NOT = { PRE = { owns_state = 63 } }
+			}
 		}
 		IF = {
 			limit = {
@@ -24760,6 +25011,13 @@ country_event = {			#Pomerania
 				factor = 0
 				has_government = communism
 				tag = SOV
+				NOT = {
+					POL = {
+						owns_state = 93
+						owns_state = 94
+						owns_state = 95
+					}
+				}
 			}
 		}
 		IF = {
@@ -24794,6 +25052,13 @@ country_event = {			#Pomerania
 				factor = 0
 				has_government = communism
 				tag = SOV
+				NOT = {
+					POL = {
+						owns_state = 93
+						owns_state = 94
+						owns_state = 95
+					}
+				}
 			}
 		}
 		IF = {
@@ -24828,6 +25093,14 @@ country_event = {			#Pomerania
 				NOT = {
 					has_government = communism
 					tag = SOV
+				}
+			}
+			modifier = {
+				factor = 0
+				POL = {
+					owns_state = 93
+					owns_state = 94
+					owns_state = 95
 				}
 			}
 		}

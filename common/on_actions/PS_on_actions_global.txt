@@ -93,6 +93,7 @@ on_actions = {
 			63  = { set_state_flag = dec_later }
 			66 = { set_state_flag = dec_later }
 			67  = { set_state_flag = dec_later }
+			434 = { set_state_flag = dec_later }
 			68 = { set_state_flag = dec_later }
 			137 = { set_state_flag = dec_later }
 			721 = { set_state_flag = dec_later }

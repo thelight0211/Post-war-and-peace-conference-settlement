@@ -7,6 +7,20 @@ return_core_category = {
 
 		visible = {
 			NOT = { has_country_flag = bureaucratic_cooldown_short }
+			if = {
+				limit = {
+					has_start_date > 1935.12.31
+					has_start_date < 1936.01.02
+				}
+				date > 1936.01.08
+			}
+			else_if = {
+				limit = {
+					has_start_date > 1939.08.13
+					has_start_date < 1939.08.15
+				}
+				date > 1939.08.21
+			}
 			is_in_faction = yes
 			NOT = { 
 				any_other_country = {
@@ -68,33 +82,39 @@ return_core_category = {
 				# ---- TERRITORIAL EXCEPTIONS ----
 				# States excluded from automatic return under specific conditions
 
-				# Universal exclusions (any ROOT, any FROM)
-				NOT = { state = 802 }
-				NOT = { state = 103 }
-				NOT = { state = 104 }
-				NOT = { state = 70 }
-				NOT = { state = 664 }
-				NOT = { state = 73 }
-				NOT = { state = 77 }
-				NOT = { state = 184 }
-				NOT = { state = 735 }		# Savoy
-				NOT = { state = 1 }			# Corsica
-				NOT = { state = 102 }
-				NOT = { state = 119 }
-				NOT = { state = 39 }
-				NOT = { state = 28 }
-				NOT = { state = 45 }		# Vojvodina
-				NOT = { state = 137 }		# Crimea
-				NOT = { state = 721 }		# East Timor
-				NOT = { state = 669 }		# West Papua
-				NOT = { state = 410 }		# Sistan
-				NOT = { state = 444 }		# South Baluchistan
-				NOT = { state = 441 }		# Kashmir
-				NOT = { state = 787 }		# Northern Kashmir
-				NOT = { state = 463 }		# Alaska
-				NOT = { state = 215 }		# Onega (Eastern Karelia)
-				NOT = { state = 216 }		# Olonets (Eastern Karelia)
-				NOT = { state = 213 }		# Murmansk (Kola)
+				# Universal exclusions (bypassed for dynamic puppets, since dedicated annexation missions only target original tags)
+				OR = {
+					FROM = { is_dynamic_country = yes }
+					AND = {
+						NOT = { state = 802 }
+						NOT = { state = 103 }
+						NOT = { state = 104 }
+						NOT = { state = 70 }
+						NOT = { state = 664 }
+						NOT = { state = 73 }
+						NOT = { state = 77 }
+						NOT = { state = 184 }
+						NOT = { state = 735 }		# Savoy
+						NOT = { state = 1 }			# Corsica
+						NOT = { state = 102 }
+						NOT = { state = 119 }
+						NOT = { state = 39 }
+						NOT = { state = 28 }
+						NOT = { state = 45 }		# Vojvodina
+						NOT = { state = 137 }		# Crimea
+						NOT = { state = 721 }		# East Timor
+						NOT = { state = 669 }		# West Papua
+						NOT = { state = 410 }		# Sistan
+						NOT = { state = 444 }		# South Baluchistan
+						NOT = { state = 441 }		# Kashmir
+						NOT = { state = 787 }		# Northern Kashmir
+						NOT = { state = 463 }		# Alaska
+						NOT = { state = 215 }		# Onega (Eastern Karelia)
+						NOT = { state = 216 }		# Olonets (Eastern Karelia)
+						NOT = { state = 213 }		# Murmansk (Kola)
+						NOT = { state = 434 }		# Arunachal Pradesh
+					}
+				}
 
 				# Exclude Siberian cores while Siberia fate is pending
 				NOT = {
@@ -201,7 +221,7 @@ return_core_category = {
 
 		fire_only_once = no
 		ai_will_do = {
-			factor = 100
+			base = 20000
 		}
 
 		complete_effect = {
@@ -219,6 +239,20 @@ return_core_category = {
 
 		visible = {
 			NOT = { has_country_flag = bureaucratic_cooldown_short }
+			if = {
+				limit = {
+					has_start_date > 1935.12.31
+					has_start_date < 1936.01.02
+				}
+				date > 1936.01.08
+			}
+			else_if = {
+				limit = {
+					has_start_date > 1939.08.13
+					has_start_date < 1939.08.15
+				}
+				date > 1939.08.21
+			}
 			num_subjects > 0
 			NOT = { 
 				any_other_country = {
@@ -274,33 +308,39 @@ return_core_category = {
 				# ---- TERRITORIAL EXCEPTIONS ----
 				# (identical to return_cores_to_ally)
 
-				# Universal exclusions (any ROOT, any FROM)
-				NOT = { state = 802 }
-				NOT = { state = 103 }
-				NOT = { state = 104 }
-				NOT = { state = 70 }
-				NOT = { state = 664 }
-				NOT = { state = 73 }
-				NOT = { state = 77 }
-				NOT = { state = 184 }
-				NOT = { state = 735 }		# Savoy
-				NOT = { state = 1 }			# Corsica
-				NOT = { state = 102 }
-				NOT = { state = 119 }
-				NOT = { state = 39 }
-				NOT = { state = 28 }
-				NOT = { state = 45 }		# Vojvodina
-				NOT = { state = 137 }		# Crimea
-				NOT = { state = 721 }		# East Timor
-				NOT = { state = 669 }		# West Papua
-				NOT = { state = 410 }		# Sistan
-				NOT = { state = 444 }		# South Baluchistan
-				NOT = { state = 441 }		# Kashmir
-				NOT = { state = 787 }		# Northern Kashmir
-				NOT = { state = 463 }		# Alaska
-				NOT = { state = 215 }		# Onega (Eastern Karelia)
-				NOT = { state = 216 }		# Olonets (Eastern Karelia)
-				NOT = { state = 213 }		# Murmansk (Kola)
+				# Universal exclusions (bypassed for dynamic puppets, since dedicated annexation missions only target original tags)
+				OR = {
+					FROM = { is_dynamic_country = yes }
+					AND = {
+						NOT = { state = 802 }
+						NOT = { state = 103 }
+						NOT = { state = 104 }
+						NOT = { state = 70 }
+						NOT = { state = 664 }
+						NOT = { state = 73 }
+						NOT = { state = 77 }
+						NOT = { state = 184 }
+						NOT = { state = 735 }		# Savoy
+						NOT = { state = 1 }			# Corsica
+						NOT = { state = 102 }
+						NOT = { state = 119 }
+						NOT = { state = 39 }
+						NOT = { state = 28 }
+						NOT = { state = 45 }		# Vojvodina
+						NOT = { state = 137 }		# Crimea
+						NOT = { state = 721 }		# East Timor
+						NOT = { state = 669 }		# West Papua
+						NOT = { state = 410 }		# Sistan
+						NOT = { state = 444 }		# South Baluchistan
+						NOT = { state = 441 }		# Kashmir
+						NOT = { state = 787 }		# Northern Kashmir
+						NOT = { state = 463 }		# Alaska
+						NOT = { state = 215 }		# Onega (Eastern Karelia)
+						NOT = { state = 216 }		# Olonets (Eastern Karelia)
+						NOT = { state = 213 }		# Murmansk (Kola)
+						NOT = { state = 434 }		# Arunachal Pradesh
+					}
+				}
 
 				# Exclude Siberian cores while Siberia fate is pending
 				NOT = {
@@ -408,7 +448,7 @@ return_core_category = {
 
 		fire_only_once = no
 		ai_will_do = {
-			factor = 100
+			base = 20000
 		}
 
 		complete_effect = {
@@ -423,7 +463,23 @@ return_core_category = {
 		icon = generic_agreement
 		priority = 999
 		
-		visible = { NOT = { has_country_flag = bureaucratic_cooldown_short } }
+		visible = {
+			NOT = { has_country_flag = bureaucratic_cooldown_short }
+			if = {
+				limit = {
+					has_start_date > 1935.12.31
+					has_start_date < 1936.01.02
+				}
+				date > 1936.01.08
+			}
+			else_if = {
+				limit = {
+					has_start_date > 1939.08.13
+					has_start_date < 1939.08.15
+				}
+				date > 1939.08.21
+			}
+		}
 		
 		target_root_trigger = {
 			num_subjects > 0
@@ -469,10 +525,11 @@ return_core_category = {
 			}	
 		}
 
+		cost = 0
 		fire_only_once = no
 
 		ai_will_do = {
-			factor = 100
+			base = 20000
 		}
 
 		complete_effect = {

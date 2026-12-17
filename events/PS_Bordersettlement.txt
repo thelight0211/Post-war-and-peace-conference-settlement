@@ -87,7 +87,11 @@
 									NOT = { tag = ROOT }
 									OR = {
 										is_chinese_warlord = yes
-										original_tag = ROOT
+										AND = {
+											original_tag = ROOT
+											is_subject = no
+											ROOT = { is_subject = no }
+										}
 									}
 								}
 							}
@@ -172,7 +176,11 @@
 											NOT = { tag = ROOT }
 											OR = {
 												is_chinese_warlord = yes
-												original_tag = ROOT
+												AND = {
+													original_tag = ROOT
+													is_subject = no
+													ROOT = { is_subject = no }
+												}
 											}
 										}
 									}
@@ -484,7 +492,11 @@
 										NOT = { tag = ROOT }
 										OR = {
 											is_chinese_warlord = yes
-											original_tag = ROOT
+											AND = {
+												original_tag = ROOT
+												is_subject = no
+												ROOT = { is_subject = no }
+											}
 										}
 									}
 								}

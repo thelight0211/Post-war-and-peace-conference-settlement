@@ -1138,16 +1138,16 @@ on_actions = {
 			# ============================================================
 
 			if = {
-				limit = { ROM = { owns_state = 192 } }
-				ROM = { add_state_claim = 192 }
-			}
-			if = {
-				limit = { ROM = { owns_state = 834 } }
-				ROM = { add_state_claim = 834 }
-			}
-			if = {
-				limit = { ROM = { owns_state = 198 } }
-				ROM = { add_state_claim = 198 }
+				limit = {
+					ROM = {
+						owns_state = 192
+						owns_state = 834
+					}
+				}
+				ROM = {
+					add_state_claim = 192
+					add_state_claim = 834
+				}
 			}
 			if = {
 				limit = { ROM = { owns_state = 80 } }
@@ -1256,6 +1256,24 @@ on_actions = {
 			if = {
 				limit = { BUL = { owns_state = 803 } }
 				BUL = { add_state_core = 803 }
+			}
+			if = {
+				limit = {
+					BUL = {
+						controls_state = 731
+						OR = {
+							NOT = { controls_state = 106 }
+							106 = {
+								NOT = { is_core_of = BUL }
+								NOT = { is_claimed_by = BUL }
+							}
+						}
+					}
+				}
+				BUL = {
+					remove_state_core = 731
+					remove_state_claim = 731
+				}
 			}
 
 			# ============================================================
